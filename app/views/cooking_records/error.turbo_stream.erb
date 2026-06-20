@@ -1,0 +1,6 @@
+<%# 「もっと見る」リクエストが失敗した場合: ボタンがあった位置にエラーを表示する。 %>
+<%= turbo_stream.replace "load_more" do %>
+  <div id="load_more" class="album__more">
+    <p class="album__error" role="alert"><%= @error %></p>
+  </div>
+<% end %>

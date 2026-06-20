@@ -1,0 +1,8 @@
+<%# 次ページのカードを追記し、「もっと見る」ボタンをその場で更新する。 %>
+<%= turbo_stream.append "records" do %>
+  <%= render @page.records %>
+<% end %>
+
+<%= turbo_stream.replace "load_more" do %>
+  <%= render "load_more", page: @page, recipe_type: @recipe_type %>
+<% end %>

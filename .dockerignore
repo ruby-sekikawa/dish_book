@@ -1,0 +1,20 @@
+.git
+.gitignore
+.dockerignore
+Dockerfile*
+compose.yaml
+
+# ローカルのログ・一時ファイル・キャッシュ（コンテナ内で再生成される）
+/log/*
+/tmp/*
+!/log/.keep
+!/tmp/.keep
+/tmp/pids/*
+
+# ローカル専用のシークレットと設定
+/config/master.key
+.env*
+
+# ドキュメント・スクリーンショット
+*.md
+docs/

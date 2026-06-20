@@ -1,0 +1,19 @@
+<article class="card">
+  <div class="card__photo">
+    <%= image_tag cooking_record.image_url,
+          alt: cooking_record.comment.presence || "料理の写真",
+          loading: "lazy",
+          class: "card__image" %>
+    <span class="card__badge <%= recipe_type_modifier(cooking_record.recipe_type) %>">
+      <%= cooking_record.recipe_type_label %>
+    </span>
+  </div>
+  <div class="card__body">
+    <p class="card__comment"><%= cooking_record.comment %></p>
+    <% if cooking_record.recorded_on_text %>
+      <time class="card__date" datetime="<%= cooking_record.recorded_at.iso8601 %>">
+        <%= cooking_record.recorded_on_text %>
+      </time>
+    <% end %>
+  </div>
+</article>

@@ -1,0 +1,29 @@
+# 「料理記録アルバム」プロトタイプ用の開発イメージ。
+#
+# あえて（本番用の Kamal イメージではなく）「開発用」イメージにしている。狙いは、
+# レビュアーがローカルにRubyを一切用意せずとも `docker compose up` だけで動く
+# アプリに到達できること。データベースは無く、アプリは外部APIからのみ読み込む。
+FROM ruby:3.3.8-slim
+
+ENV RAILS_ENV=development \
+    BUNDLE_PATH=/usr/local/bundle \
+    LANG=C.UTF-8
+
+# ネイティブgem（例: psych/libyaml）のビルド依存と、bundler の git ソース用に git を入れる。
+RUN apt-get update -qq \
+  && apt-get install -y --no-install-recommends build-essential git libyaml-dev \
+  && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+# 先に gem を入れることで、ソース変更をまたいでこのレイヤーをキャッシュできる。
+COPY Gemfile Gemfile.lock ./
+RUN bundle install
+
+COPY . .
+RUN chmod +x bin/docker-entrypoint
+
+EXPOSE 3000
+# 起動前に残存pidを削除するため、再起動が失敗することはない。
+ENTRYPOINT ["bin/docker-entrypoint"]
+CMD ["bin/rails", "server", "-b", "0.0.0.0", "-p", "3000"]

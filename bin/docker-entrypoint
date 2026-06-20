@@ -1,0 +1,10 @@
+#!/bin/bash
+set -e
+
+# 前回のコンテナ実行で残った古い Puma の pid ファイルを削除する。
+# ソースツリーをバインドマウントしているため、tmp/pids/server.pid は
+# `docker compose up` の実行をまたいでホスト側に残り続ける。これを消さないと
+# Rails が「サーバーは既に起動中」と誤認してしまう。
+rm -f /app/tmp/pids/server.pid
+
+exec "$@"

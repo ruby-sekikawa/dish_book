@@ -1,0 +1,33 @@
+<% content_for :title, "料理記録アルバム" %>
+
+<main class="album">
+  <header class="album__header">
+    <h1 class="album__title">料理記録アルバム</h1>
+    <p class="album__lead">あなたがこれまでに作った料理の記録です。</p>
+  </header>
+
+  <% if @error %>
+    <p class="album__error" role="alert"><%= @error %></p>
+  <% else %>
+    <nav class="album__filters" aria-label="種別で絞り込み">
+      <%= filter_tab "すべて", nil, @recipe_type %>
+      <% RecipeType.all.each do |type| %>
+        <%= filter_tab type.label, type.key, @recipe_type %>
+      <% end %>
+    </nav>
+
+    <p class="album__count">
+      <%= @page.total %>件の記録<%= " （#{RecipeType.label_for(@recipe_type)}）" if RecipeType.valid?(@recipe_type) %>
+    </p>
+
+    <% if @page.empty? %>
+      <p class="album__empty">この種別の記録はまだありません。</p>
+    <% else %>
+      <div id="records" class="album__grid">
+        <%= render @page.records %>
+      </div>
+    <% end %>
+
+    <%= render "load_more", page: @page, recipe_type: @recipe_type %>
+  <% end %>
+</main>

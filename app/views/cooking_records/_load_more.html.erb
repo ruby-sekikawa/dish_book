@@ -1,0 +1,8 @@
+<div id="load_more" class="album__more">
+  <% if page.more? %>
+    <%= link_to "もっと見る",
+          cooking_records_path(recipe_type: recipe_type.presence, offset: page.next_offset),
+          data: { turbo_stream: true },
+          class: "load-more" %>
+  <% end %>
+</div>

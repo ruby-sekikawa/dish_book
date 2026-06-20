@@ -1,0 +1,24 @@
+# 「料理記録アルバム」プロトタイプのローカル開発用スタック。
+#
+#   docker compose up --build   # 起動後 http://localhost:3000 を開く
+#
+# web サービス1つのみ。データベースは無い。COOKING_RECORDS_API_URL を設定すると、
+# 別の（例: モック）APIへ向け先を切り替えられる。
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    ports:
+      - "3000:3000"
+    environment:
+      RAILS_ENV: development
+      # COOKING_RECORDS_API_URL: "https://cooking-records.ex.oishi-kenko.com"
+    volumes:
+      - .:/app          # コードの変更を即時反映（ライブリロード）
+      - bundle:/usr/local/bundle  # インストール済みgemを実行間でキャッシュ
+    stdin_open: true
+    tty: true
+
+volumes:
+  bundle:
